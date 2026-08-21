@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-ink text-paper font-sans;
+}
+
+.gs-grooves {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    theme("colors.line") 0px,
+    theme("colors.line") 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+.gs-scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.gs-scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.gs-focus:focus-visible {
+  outline: 2px solid theme("colors.amber.light");
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
